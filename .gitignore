@@ -13,3 +13,13 @@ wheels/
 .env
 .env.local
 .env.*.local
+
+# Airflow
+logs/
+logs/*
+config/
+airflow.db
+airflow.cfg
+webserver_config.py
+*.pid
+*.log
