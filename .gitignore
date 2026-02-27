@@ -23,3 +23,6 @@ airflow.cfg
 webserver_config.py
 *.pid
 *.log
+
+weather_db_project/profiles.yml
+weather_db_project/.user.yml

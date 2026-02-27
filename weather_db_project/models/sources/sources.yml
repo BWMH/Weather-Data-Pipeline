@@ -1,0 +1,6 @@
+sources:
+  - name: raw
+    database: WEATHER  
+    schema: RAW  
+    tables:
+      - name: WEATHER_RAW

@@ -24,7 +24,11 @@ CITIES = [
             end_date = datetime(year=2026, month=3, day=31, tz="America/Los_Angeles"),
             is_paused_upon_creation=False,
             catchup = False,
-            tags=['weather', 'aws']
+            tags=['weather', 'aws'],
+            default_args={
+                'retries': 3,             
+                'retry_delay': 300,        
+            }
 )
 def API_to_AWS_Dag():
     @task.python
