@@ -1,8 +1,7 @@
 {{
     config(
         materialized='incremental',
-        unique_key=['CITY_ID', 'OBSERVATION_DATE', 'OBSERVATION_HOUR'],
-        schema='silver'
+        unique_key=['CITY_ID', 'OBSERVATION_DATE', 'OBSERVATION_HOUR']
     )
 }}
 
