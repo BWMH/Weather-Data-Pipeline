@@ -1,11 +1,12 @@
 from airflow.sdk import dag, task, Asset
 from airflow.providers.snowflake.hooks.snowflake import SnowflakeHook
 from pendulum import datetime
+from datetime import timedelta
 
 snowflake_raw_asset = Asset("snowflake://WEATHER.RAW.WEATHER_RAW")
 @dag(
     dag_id="weather_s3_to_snowflake",
-    start_date=datetime(2026, 2, 19, tz="America/Los_Angeles"),
+    start_date=datetime(2026, 2, 19, tz="UTC"),
     schedule="@daily",
     catchup=True,
     max_active_runs=1,
@@ -15,7 +16,7 @@ def weather_s3_to_snowflake():
     
     @task(outlets=[snowflake_raw_asset])
     def load_to_snowflake(**context):
-        ds_nodash = context['ds_nodash']
+        ds_nodash = (context['logical_date'] - timedelta(days=1)).strftime('%Y%m%d')
         
         hook = SnowflakeHook(snowflake_conn_id='snowflake_conn')
         
