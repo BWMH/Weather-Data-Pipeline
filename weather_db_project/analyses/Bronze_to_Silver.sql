@@ -1,0 +1,4 @@
+
+SELECT *
+FROM {{ref('bronze')}}
+WHERE PRESSURE != SEA_LEVEL_PRESSURE
