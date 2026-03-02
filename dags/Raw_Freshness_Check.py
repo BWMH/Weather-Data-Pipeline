@@ -4,12 +4,12 @@ from airflow.providers.standard.operators.bash import BashOperator
 snowflake_raw_asset = Asset("snowflake://WEATHER.RAW.WEATHER_RAW")
 
 @dag(
-    dag_id="weather_s3_to_snowflake",
+    dag_id="weather_source_freshness_check",
     schedule=[snowflake_raw_asset],
     catchup=False,
     tags=['weather', 'dbt', 'transform','raw']
 )
-def weather_s3_to_snowflake():
+def weather_source_freshness_check():
 
     check_freshness = BashOperator(
         task_id='check_source_freshness',
@@ -22,3 +22,4 @@ def weather_s3_to_snowflake():
 
 
     check_freshness 
+weather_source_freshness_check()
