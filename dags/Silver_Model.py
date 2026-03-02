@@ -14,7 +14,7 @@ def weather_dbt_transform_silver():
     
     run_dbt_silver = BashOperator(
         task_id='run_dbt_silver',
-        bash_command='cd /opt/airflow/dbt/weather_db_project && dbt run --select silver',
+        bash_command='cd /opt/airflow/dbt/weather_db_project && dbt build --select silver',
         env={
             'DBT_PROFILES_DIR': '/opt/airflow/dbt/weather_db_project',
             'PATH': '/home/airflow/.local/bin:/usr/local/bin:/usr/bin:/bin' 

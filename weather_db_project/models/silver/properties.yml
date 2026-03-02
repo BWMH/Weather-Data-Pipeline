@@ -1,0 +1,12 @@
+version: 2
+
+models:  
+  - name: silver
+    columns:
+      - name: OBSERVATION_ID
+        data_tests:
+            - unique:
+                config:
+                    severity: error
+                    where: "LOADED_AT >= DATEADD(day, -3, CURRENT_DATE())"
+

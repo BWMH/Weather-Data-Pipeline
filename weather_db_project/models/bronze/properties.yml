@@ -1,0 +1,24 @@
+version: 2
+
+models:  
+  - name: bronze
+    columns:
+      - name: TEMPERATURE
+        data_tests:
+            - not_null:
+                config:
+                    severity: error
+                    where: "LOADED_AT >= DATEADD(day, -3, CURRENT_DATE())"
+      - name: CITY_NAME
+        data_tests:
+            - accepted_values:
+                values: ['Toronto', 'Berlin', 'Singapore', 'London', 'Los Angeles', 'New Taipei City', 'Tokyo', 'Hong Kong', 'Sydney', 'Dubai', 'New York']
+                config:
+                    severity: warn
+                    where: "LOADED_AT >= DATEADD(day, -3, CURRENT_DATE())"
+      - name: TEMP_MIN
+        data_tests:
+          - dbt_utils.expression_is_true:
+              expression: "<= TEMP_MAX"
+              severity: error
+

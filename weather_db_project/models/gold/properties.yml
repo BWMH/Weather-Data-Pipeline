@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: DIM_LOCATION
+    columns:
+      - name: CITY_ID
+        data_tests:
+          - unique
+          - not_null
+
+  - name: FACT_DAILY_WEATHER
+    columns:
+      - name: daily_weather_id
+        data_tests:
+          - unique
+          - not_null
+      - name: CITY_ID
+        data_tests:
+          - relationships:
+              to: ref('DIM_LOCATION')
+              field: CITY_ID
+      - name: AVG_TEMP_C
+        data_tests:
+          - dbt_utils.accepted_range:
+              min_value: -100
+              max_value: 100

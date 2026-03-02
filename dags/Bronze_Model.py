@@ -13,7 +13,7 @@ bronze_asset = Asset("snowflake://WEATHER.BRONZE.WEATHER_OBSERVATIONS")
 def weather_dbt_transform_bronze():
     run_dbt_bronze = BashOperator(
         task_id='run_dbt_bronze',
-        bash_command='cd /opt/airflow/dbt/weather_db_project && dbt run --select bronze',
+        bash_command='cd /opt/airflow/dbt/weather_db_project && dbt build --select bronze',
         env={
             'DBT_PROFILES_DIR': '/opt/airflow/dbt/weather_db_project',
             'PATH': '/home/airflow/.local/bin:/usr/local/bin:/usr/bin:/bin' 

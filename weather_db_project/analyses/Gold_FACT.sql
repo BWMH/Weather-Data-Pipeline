@@ -1,0 +1,3 @@
+SELECT
+    *
+FROM {{ ref('FACT_DAILY_WEATHER') }}

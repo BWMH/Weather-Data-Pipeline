@@ -34,8 +34,9 @@ def weather_s3_to_snowflake():
         FORCE = FALSE;
         """
         
-        hook.run(sql)
+        hook.run(sql, autocommit=True)
         print(f"✅ Loaded data for {ds_nodash}")
+        return f"Success: {ds_nodash}"
     
     load_to_snowflake()
 

@@ -13,7 +13,7 @@ def weather_dbt_transform_gold():
     
     run_dbt_gold = BashOperator(
         task_id='run_dbt_gold_fact',
-        bash_command='cd /opt/airflow/dbt/weather_db_project && dbt run --select gold',
+        bash_command='cd /opt/airflow/dbt/weather_db_project && dbt build --select gold',
         env={
             'DBT_PROFILES_DIR': '/opt/airflow/dbt/weather_db_project',
             'PATH': '/home/airflow/.local/bin:/usr/local/bin:/usr/bin:/bin' 
