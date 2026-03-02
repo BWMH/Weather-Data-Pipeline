@@ -32,7 +32,7 @@ OpenWeather API
 | Storage | AWS S3 |
 | Data Warehouse | Snowflake |
 | Transformation | dbt (dbt-core + dbt-snowflake) |
-| Orchestration | Apache Airflow 3.x (CeleryExecutor) |
+| Orchestration | Apache Airflow 3.x |
 | Containerization | Docker / Docker Compose |
 | Version Control | Git |
 
@@ -43,6 +43,7 @@ OpenWeather API
 ```
 Weather_DB/
 ├── dags/
+│   ├── OpenWeather_to_AWS.py      # OpenWeather → S3
 │   ├── AWS_to_Snowflake.py        # S3 → Snowflake ingestion
 │   ├── Bronze_Model.py            # dbt bronze build + test
 │   ├── Silver_Model.py            # dbt silver build + test
@@ -50,6 +51,7 @@ Weather_DB/
 │   └── Raw_Freshness_Check.py     # dbt source freshness monitoring
 ├── weather_db_project/            # dbt project
 │   ├── models/
+│   │   ├── sources/               # raw JSON
 │   │   ├── bronze/                # raw JSON flattening
 │   │   ├── silver/                # cleaning, deduplication, enrichment
 │   │   └── gold/                  # star schema (fact + dimension)
@@ -67,7 +69,7 @@ Weather_DB/
 ## 🔄 Pipeline Design
 
 ### Ingestion (S3 → Snowflake)
-- Pulls hourly weather data from OpenWeather API for multiple cities
+- Pulls hourly weather data from OpenWeather API for multiple cities including London, New York, Los Angeles, Hong Kong, Tokyo, New Taipei City, Sydney, Singapore, Dubai, Berlin, and Toronto.
 - Stores raw JSON files in S3 with partitioned path: `source/weather/date={YYYYMMDD}/city={city}/{HHMMSS}.json`
 - Loads into Snowflake RAW layer using `COPY INTO` with `FORCE=FALSE` to prevent duplicates
 - Uses Airflow `Asset` to trigger downstream DAGs only after successful load
@@ -137,14 +139,13 @@ Source freshness checks ensure RAW data is updated within expected intervals:
 
 ### 1. Clone the repository
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/BWMH/Weather-Data-Pipeline.git
 cd Weather_DB
 ```
 
 ### 2. Configure environment variables
 ```bash
 cp .env.example .env
-# Fill in your credentials:
 # SNOWFLAKE_ACCOUNT, SNOWFLAKE_USER, SNOWFLAKE_PASSWORD
 # AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY
 # OPENWEATHER_API_KEY
